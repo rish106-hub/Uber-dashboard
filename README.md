@@ -1,12 +1,13 @@
-# Uber Trip Analysis Dashboard (Tableau)
+# Uber Trip Analysis Dashboard
 
 <p align="left">
   <img src="https://img.shields.io/badge/Focus-Data%20Analytics-111111?style=for-the-badge" alt="Focus Data Analytics" />
+  <img src="https://img.shields.io/badge/Tool-Tableau-E97627?style=for-the-badge" alt="Tool Tableau" />
   <img src="https://img.shields.io/badge/Domain-Uber%20Trips-276EF1?style=for-the-badge" alt="Domain Uber Trips" />
   <img src="https://img.shields.io/badge/Status-Portfolio%20Project-12B886?style=for-the-badge" alt="Status Portfolio Project" />
 </p>
 
-An end-to-end, dashboard-first analysis of Uber trip activity built to answer **when to drive, what to drive, and where revenue clusters**.
+A dashboard-first deep dive into Uber trip data — built to surface **when to drive, what to drive, and where revenue actually clusters**.
 
 ## Tech Stack
 
@@ -17,11 +18,11 @@ An end-to-end, dashboard-first analysis of Uber trip activity built to answer **
   <img src="https://img.shields.io/badge/Git-GitHub%20Workflow-181717?style=for-the-badge&logo=github&logoColor=white" alt="Git and GitHub" />
 </p>
 
-## What you’ll find here
+## What you'll find here
 
 - **An interactive Tableau dashboard** for exploring revenue, demand, category mix, and route concentration
 - **Static chart exports** (PNG) so the repo is reviewable even without Tableau
-- **A compact metrics snapshot** and “so what?” insights, written for business stakeholders
+- **A compact metrics snapshot** and "so what?" insights, written for business stakeholders
 
 ## Quick preview (what recruiters will scan)
 
@@ -31,17 +32,19 @@ An end-to-end, dashboard-first analysis of Uber trip activity built to answer **
 
 From the `REAL ROUTES` sheet in `UBER_RAW.xlsx` (721 usable trip rows after excluding incomplete exports):
 
-- **Total revenue**: `R$11,535.34`
-- **Average fare / trip**: `R$16.00`
-- **Average distance**: `5.14 km`
-- **Average duration**: `12.53 min`
+| Metric | Value |
+|---|---|
+| Total revenue | `R$11,535.34` |
+| Average fare / trip | `R$16.00` |
+| Average distance | `5.14 km` |
+| Average duration | `12.53 min` |
 
 ## Key insights (TL;DR)
 
-- **Demand + revenue stack up in daytime and early evening**, where trip volume stays consistently high.
-- **`Comfort` dominates** this dataset in both trip count and revenue contribution.
-- **Revenue concentrates into repeat routes**, suggesting strong neighborhood-based demand clustering.
-- **Fast review experience**: chart exports make this repo scannable in under 2 minutes.
+- **Daytime and early evening dominate** — trip volume and revenue stack up in these windows consistently.
+- **`Comfort` category leads** in both trip count and total revenue contribution.
+- **Revenue concentrates on repeat routes** — strong neighborhood-based demand clustering visible.
+- **Scannable in under 2 minutes** — chart exports make this repo fast to review without opening Tableau.
 
 ## Chart gallery
 
@@ -59,36 +62,44 @@ From the `REAL ROUTES` sheet in `UBER_RAW.xlsx` (721 usable trip rows after excl
 
 ## Business questions answered
 
-- **When to drive**: which hours combine high revenue with high trip volume?
-- **What to drive**: which ride categories contribute most to earnings?
-- **Where value concentrates**: which pickup → dropoff pairs generate the strongest returns?
-- **Consistency**: how stable are patterns across seasons and neighborhoods?
-- **Efficiency**: where can time and distance be optimized without reducing revenue?
+| Question | Focus |
+|---|---|
+| When to drive? | Hours combining high revenue with high trip volume |
+| What to drive? | Ride categories with strongest earnings contribution |
+| Where does value concentrate? | Pickup → dropoff pairs with best returns |
+| How consistent are patterns? | Stability across time and neighborhoods |
+| Where to optimize? | Distance/duration efficiency without sacrificing revenue |
 
-## Method (high-level)
+## Data pipeline (high-level)
 
-- **Normalize money values** from currency-formatted strings (e.g., `R$47.81`)
-- **Convert duration and distance** into numeric values suitable for aggregation
-- **Standardize pickup/dropoff labels** for reliable route grouping
-- **Filter duplicates / incomplete exports** prior to visualization and chart generation
+1. **Normalize money values** — parse currency strings like `R$47.81` into floats
+2. **Convert duration + distance** — string → numeric for aggregation
+3. **Standardize route labels** — consistent pickup/dropoff for reliable grouping
+4. **Filter dirty rows** — drop duplicates and incomplete exports before visualization
 
 ## Tools
 
-- **Tableau**: dashboard design + interactive analysis (`UBER dashboard.twb`)
-- **Excel**: raw + cleaned workbooks (`UBER_RAW.xlsx`, `UBER_Clean.xlsx`)
-- **Python**: generation of static chart exports stored under `charts/`
+| Tool | Role |
+|---|---|
+| Tableau | Dashboard design + interactive analysis (`UBER dashboard.twb`) |
+| Excel | Raw + cleaned workbooks (`UBER_RAW.xlsx`, `UBER_Clean.xlsx`) |
+| Python | Static chart export generation (`charts/`) |
 
 ## Repo layout
 
-- `README.md`: this page
-- `UBER dashboard.twb`: Tableau workbook (interactive dashboard)
-- `UBER_RAW.xlsx`: source workbook containing raw/reference sheets
-- `UBER_Clean.xlsx`: cleaned workbook for analysis
-- `charts/`: dashboard screenshot + static chart exports used above
+```
+├── README.md                  — this page
+├── UBER dashboard.twb         — Tableau workbook (interactive)
+├── UBER_RAW.xlsx              — source workbook with raw/reference sheets
+├── UBER_Clean.xlsx            — cleaned workbook for analysis
+└── charts/                    — dashboard screenshot + static chart exports
+```
 
-## How to review (recommended)
+## How to explore
 
-1. **Start here**: scan the dashboard preview + the 3 charts.
-2. **Open Tableau**: load `UBER dashboard.twb` to explore filters and drill-downs.
-3. **Audit the data**: inspect `UBER_RAW.xlsx` / `UBER_Clean.xlsx`.
+**Fastest path** (2 min): scan the dashboard preview above, then the 3 chart exports.
 
+**Full exploration**:
+1. Open `UBER dashboard.twb` in Tableau Desktop to use filters and drill-downs.
+2. Cross-reference `UBER_RAW.xlsx` and `UBER_Clean.xlsx` to audit the data pipeline.
+3. Run the Python scripts to regenerate chart exports if needed.
